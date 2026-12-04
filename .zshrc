@@ -28,9 +28,11 @@ if [[ -e $HOME/.zsh_aliases ]] {
   source $HOME/.zsh_aliases
 }
 
-if [ -f ~/.gnupg/gpg-agent.env ]; then
-  source ~/.gnupg/gpg-agent.env
+# gpg-agent: pinentry in this terminal, and SSH via the YubiKey auth subkey
+export GPG_TTY=$(tty)
+if command -v gpgconf >/dev/null; then
   export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+  gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1
 fi
 
 # Turn on tab completion
