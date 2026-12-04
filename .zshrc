@@ -30,6 +30,7 @@ if [[ -e $HOME/.zsh_aliases ]] {
 
 if [ -f ~/.gnupg/gpg-agent.env ]; then
   source ~/.gnupg/gpg-agent.env
+  export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
 fi
 
 # Turn on tab completion
