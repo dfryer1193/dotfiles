@@ -28,6 +28,8 @@ CLI_ITEMS=(
   ".tmux.conf"
   ".gemini/SYSTEM.md"
   ".gemini/GEMINI.md"
+  ".gnupg/gpg.conf"
+  ".gnupg/gpg-agent.conf"
   ".config/nvim"
   ".config/yay"
   ".bin/gitstatus"
@@ -199,6 +201,17 @@ done
 # Configure git global excludesfile if .gitignore exists
 if [[ -e "$HOME/.gitignore" ]]; then
   git config --global core.excludesfile "$HOME/.gitignore"
+fi
+
+# GnuPG: homedir must be private (makelink's mkdir -p would leave it 755),
+# and import the public key so signing and card stubs work.
+if [[ -d "$HOME/.gnupg" ]]; then
+  chmod 700 "$HOME/.gnupg"
+fi
+if command -v gpg >/dev/null && [[ -f "$DOTFILES_DIR/gpg/pubkey.asc" ]]; then
+  gpg --batch --quiet --import "$DOTFILES_DIR/gpg/pubkey.asc" 2>/dev/null \
+    && info_msg "Imported GPG public key" \
+    || info_msg "GPG public key import failed (run: gpg --import $DOTFILES_DIR/gpg/pubkey.asc)"
 fi
 
 # Ensure ~/.bin/dotprofile symlink exists so profile switcher is in $PATH
